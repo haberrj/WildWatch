@@ -14,11 +14,16 @@ from pathlib import Path
 
 import environ
 
-BASE_DIR = Path(__file__).resolve().parents[2]
+# WildWatch repo root
+BASE_DIR = Path(__file__).resolve().parents[3]
 
 env = environ.Env(
     DEBUG=(bool, False),
 )
+
+env_file = BASE_DIR / ".env"
+if env_file.exists():
+    environ.Env.read_env(env_file)
 
 SECRET_KEY = env(
     "DJANGO_SECRET_KEY",
@@ -43,6 +48,8 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.gis",
+
+    "apps.study_areas.apps.StudyAreasConfig",
 ]
 
 MIDDLEWARE = [
