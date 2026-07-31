@@ -15,8 +15,7 @@ package = false
 
 [dependency-groups]
 dev = [
-    "django-stubs>=6.0.7",
-    "mypy>=2.3.0",
+    "django-stubs[compatible-mypy]>=6.0.7",
     "pytest>=9.1.1",
     "pytest-django>=4.12.0",
     "ruff>=0.16.1",
@@ -37,14 +36,16 @@ select = [
 ]
 
 [tool.pytest.ini_options]
-DJANGO_SETTINGS_MODULE = "config.settings"
+DJANGO_SETTINGS_MODULE = "config.settings.local"
 pythonpath = ["src"]
 testpaths = ["tests"]
 
 [tool.mypy]
 python_version = "3.12"
 plugins = ["mypy_django_plugin.main"]
+mypy_path = "src"
 strict = true
 
 [tool.django-stubs]
-django_settings_module = "config.settings"
+django_settings_module = "config.settings.local"
+strict_settings = true
