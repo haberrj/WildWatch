@@ -1,0 +1,51 @@
+[project]
+name = "wildwatch"
+version = "0.1.0"
+description = "Near-real-time wildlife encounter modelling using Earth observation data"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=6.0.7",
+    "django-environ>=0.14.0",
+    "psycopg[binary]>=3.3.4",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "django-stubs[compatible-mypy]>=6.0.7",
+    "pytest>=9.1.1",
+    "pytest-django>=4.12.0",
+    "ruff>=0.16.1",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["documentation"]
+
+[tool.ruff.lint]
+select = [
+    "B",
+    "E",
+    "F",
+    "I",
+    "UP",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.local"
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["mypy_django_plugin.main"]
+mypy_path = "src"
+strict = true
+
+[tool.django-stubs]
+django_settings_module = "config.settings.local"
+strict_settings = true
