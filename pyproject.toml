@@ -49,3 +49,7 @@ strict = true
 [tool.django-stubs]
 django_settings_module = "config.settings.local"
 strict_settings = true
+
+[tool.ruff.lint.per-file-ignores]
+"src/config/settings/*.py" = ["F403", "F405"]
+"**/migrations/*.py" = ["E501", "F401"]
