@@ -1,6 +1,7 @@
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
+*.py[cod]
 *$py.class
 
 # C extensions
@@ -151,6 +152,7 @@ activemq-data/
 .env
 .envrc
 .venv
+.venv/
 env/
 venv/
 ENV/
@@ -216,3 +218,36 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# WildWatch environment files
+.env.*
+!.env.example
+
+# Django generated files
+staticfiles/
+media/
+
+# Local geospatial and raster data
+data/raw/*
+data/processed/*
+data/outputs/*
+data/tmp/*
+
+# Keep placeholder files in ignored data directories
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/outputs/.gitkeep
+!data/tmp/.gitkeep
+
+# Local Docker volumes
+postgres-data/
+minio-data/
+redis-data/
+
+# Editor settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
