@@ -11,6 +11,7 @@ class StudyArea(models.Model):
     A StudyArea is the root entity for Sentinel imagery,
     environmental layers, habitat suitability, and encounter models.
     """
+
     slug = models.SlugField(
         max_length=100,
         unique=True,
@@ -65,7 +66,7 @@ class StudyArea(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ["name"]
+        ordering = ["name"]  # noqa: RUF012
         verbose_name = "Study Area"
         verbose_name_plural = "Study Areas"
 

@@ -5,33 +5,69 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='StudyArea',
+            name="StudyArea",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('slug', models.SlugField(help_text='Stable identifier used throughout the application.', max_length=100, unique=True)),
-                ('name', models.CharField(help_text='Human-readable name of the study area.', max_length=255, unique=True)),
-                ('country_code', models.CharField(help_text='ISO 3166-1 alpha-2 country code.', max_length=2)),
-                ('boundary', django.contrib.gis.db.models.fields.MultiPolygonField(help_text='Study area boundary stored in WGS 84 (EPSG:4326).', srid=4326)),
-                ('analysis_crs', models.PositiveIntegerField(help_text='Projected EPSG code used for spatial analysis.')),
-                ('default_grid_size_m', models.PositiveIntegerField(default=100, help_text='Default raster grid size (metres) used for analyses.')),
-                ('source_name', models.CharField(blank=True, help_text='Dataset from which the boundary was imported.', max_length=100)),
-                ('source_identifier', models.CharField(blank=True, help_text='Identifier of the boundary in the source dataset.', max_length=255)),
-                ('metadata', models.JSONField(blank=True, default=dict, help_text='Additional metadata that does not warrant dedicated columns.')),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
+                ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")),
+                (
+                    "slug",
+                    models.SlugField(
+                        help_text="Stable identifier used throughout the application.", max_length=100, unique=True
+                    ),
+                ),
+                (
+                    "name",
+                    models.CharField(help_text="Human-readable name of the study area.", max_length=255, unique=True),
+                ),
+                ("country_code", models.CharField(help_text="ISO 3166-1 alpha-2 country code.", max_length=2)),
+                (
+                    "boundary",
+                    django.contrib.gis.db.models.fields.MultiPolygonField(
+                        help_text="Study area boundary stored in WGS 84 (EPSG:4326).", srid=4326
+                    ),
+                ),
+                (
+                    "analysis_crs",
+                    models.PositiveIntegerField(help_text="Projected EPSG code used for spatial analysis."),
+                ),
+                (
+                    "default_grid_size_m",
+                    models.PositiveIntegerField(
+                        default=100, help_text="Default raster grid size (metres) used for analyses."
+                    ),
+                ),
+                (
+                    "source_name",
+                    models.CharField(
+                        blank=True, help_text="Dataset from which the boundary was imported.", max_length=100
+                    ),
+                ),
+                (
+                    "source_identifier",
+                    models.CharField(
+                        blank=True, help_text="Identifier of the boundary in the source dataset.", max_length=255
+                    ),
+                ),
+                (
+                    "metadata",
+                    models.JSONField(
+                        blank=True,
+                        default=dict,
+                        help_text="Additional metadata that does not warrant dedicated columns.",
+                    ),
+                ),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
             ],
             options={
-                'verbose_name': 'Study Area',
-                'verbose_name_plural': 'Study Areas',
-                'ordering': ['name'],
+                "verbose_name": "Study Area",
+                "verbose_name_plural": "Study Areas",
+                "ordering": ["name"],
             },
         ),
     ]
